@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Amor Arácnido 🕷️❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --spider-red: #E31E24;
+            --spider-blue: #1E4D8B;
+            --web-white: #F8F8F8;
+            --dark-shadow: #0A0A0A;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: linear-gradient(135deg, #0F0C29, #302B63, #24243E);
+            color: var(--web-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated web background */
+        .web-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .web-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--web-white), transparent);
+            height: 1px;
+            animation: webGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes webGlow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--spider-red);
+            text-shadow: 
+                3px 3px 0 var(--spider-blue),
+                6px 6px 0 var(--dark-shadow);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            animation: titleSwing 2s ease-in-out infinite;
+        }
+
+        @keyframes titleSwing {
+            0%, 100% { transform: rotate(-1deg); }
+            50% { transform: rotate(1deg); }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--web-white);
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(227, 30, 36, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: cardFloat 3s ease-in-out infinite;
+        }
+
+        .card:nth-child(even) {
+            animation-delay: -1.5s;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card:hover {
+            transform: scale(1.05) translateY(-10px);
+            border-color: var(--spider-red);
+            box-shadow: 0 20px 50px rgba(227, 30, 36, 0.4);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(227, 30, 36, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-container::after {
+            content: '🕷️';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover .photo-container::after {
+            opacity: 1;
+            animation: spiderCrawl 1s ease-in-out;
+        }
+
+        @keyframes spiderCrawl {
+            0% { transform: translate(20px, -20px) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--spider-red), var(--spider-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);
+            animation: slidePattern 20s linear infinite;
+        }
+
+        @keyframes slidePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(28px, 28px); }
+        }
+
+        .quote {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--web-white);
+            font-style: italic;
+            text-align: center;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .quote::before,
+        .quote::after {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: var(--spider-red);
+            font-style: normal;
+        }
+
+        .quote::before {
+            content: '"';
+            position: absolute;
+            left: -10px;
+            top: -20px;
+        }
+
+        .quote::after {
+            content: '"';
+            position: absolute;
+            right: -10px;
+            bottom: -40px;
+        }
+
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--spider-red);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(227, 30, 36, 0.5);
+            transition: all 0.3s;
+            z-index: 100;
+            font-family: 'Bangers', cursive;
+        }
+
+        .refresh-btn:hover {
+            transform: rotate(180deg) scale(1.1);
+            box-shadow: 0 10px 30px rgba(227, 30, 36, 0.7);
+        }
+
+        .refresh-btn:active {
+            transform: rotate(180deg) scale(0.95);
+        }
+
+        /* Web decorations */
+        .web-decoration {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .web-decoration.top-left {
+            top: 100px;
+            left: 20px;
+            animation: rotate 20s linear infinite;
+        }
+
+        .web-decoration.bottom-right {
+            bottom: 100px;
+            right: 20px;
+            animation: rotate 20s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="web-background" id="webBg"></div>
+
+    <!-- SVG Web Decorations -->
+    <svg class="web-decoration top-left" viewBox="0 0 100 100">
+        <path d="M50 10 L90 50 L50 90 L10 50 Z" stroke="white" stroke-width="0.5" fill="none"/>
+        <circle cx="50" cy="50" r="30" stroke="white" stroke-width="0.5" fill="none"/>
+        <line x1="50" y1="10" x2="50" y2="90" stroke="white" stroke-width="0.5"/>
+        <line x1="10" y1="50" x2="90" y2="50" stroke="white" stroke-width="0.5"/>
+    </svg>
+
+    <svg class="web-decoration bottom-right" viewBox="0 0 100 100">
+        <path d="M50 10 L90 50 L50 90 L10 50 Z" stroke="white" stroke-width="0.5" fill="none"/>
+        <circle cx="50" cy="50" r="30" stroke="white" stroke-width="0.5" fill="none"/>
+        <line x1="50" y1="10" x2="50" y2="90" stroke="white" stroke-width="0.5"/>
+        <line x1="10" y1="50" x2="90" y2="50" stroke="white" stroke-width="0.5"/>
+    </svg>
+
+    <header>
+        <h1>NUESTRO AMOR ARÁCNIDO</h1>
+        <p class="subtitle">Como Spider-Man y su Mary Jane 🕷️💕</p>
+    </header>
+
+    <div class="gallery" id="gallery"></div>
+
+    <button class="refresh-btn" onclick="shuffleQuotes()" title="Nuevas frases">🔄</button>
+
+    <script>
+        // Frases románticas de Spider-Man
+        const spiderQuotes = [
+            "Con grandes amores, vienen grandes responsabilidades de amarte cada día.",
+            "No necesito poderes arácnidos para caer por ti una y otra vez.",
+            "Mi sentido arácnido me dice que eres el amor de mi vida.",
+            "Eres mi Mary Jane, la razón por la que siempre regreso a casa.",
+            "Contigo, cada día es como columpiarse entre rascacielos.",
+            "No hay villano que pueda contra el poder de nuestro amor.",
+            "Eres mi superpoder favorito.",
+            "Mi telaraña siempre te atrapará cuando caigas.",
+            "Juntos somos invencibles, como Spider-Man y su telaraña.",
+            "Tu amor es mi mayor aventura, mejor que salvar la ciudad.",
+            "Me atrapaste en tu red y no quiero escapar.",
+            "Eres la única persona por la que revelaría mi identidad secreta.",
+            "Como Peter Parker ama a MJ, así te amo yo a ti.",
+            "Nuestro amor desafía la gravedad.",
+            "Eres mi ancla en este mundo de locos.",
+            "Cada beso tuyo es mejor que columpiarse por Nueva York.",
+            "Tu sonrisa es mi kriptonita... espera, eso es Superman. ¡Pero me desarma igual!",
+            "Contigo aprendí que el verdadero poder está en amar sin miedo.",
+            "Eres mi hogar, mi refugio, mi todo.",
+            "Como la máscara protege mi identidad, tu amor protege mi corazón."
+        ];
+
+        // Número de tarjetas a mostrar
+        const numberOfCards = 6;
+        let usedQuotes = [];
+
+        function getRandomQuote() {
+            if (usedQuotes.length === spiderQuotes.length) {
+                usedQuotes = [];
+            }
+            
+            let availableQuotes = spiderQuotes.filter(quote => !usedQuotes.includes(quote));
+            let randomQuote = availableQuotes[Math.floor(Math.random() * availableQuotes.length)];
+            usedQuotes.push(randomQuote);
+            
+            return randomQuote;
+        }
+
+        function createCard(index) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.style.animationDelay = `${index * 0.1}s`;
+            
+            // Usar las fotos numeradas en formato .jpeg
+            const photoNumber = index + 1;
+            
+            card.innerHTML = `
+                <div class="photo-container">
+                    <img src="${photoNumber}.jpeg" 
+                         alt="Nuestra foto ${photoNumber}" 
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <p class="quote">${getRandomQuote()}</p>
+            `;
+            
+            return card;
+        }
+
+        function initGallery() {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+            usedQuotes = [];
+            
+            for (let i = 0; i < numberOfCards; i++) {
+                gallery.appendChild(createCard(i));
+            }
+        }
+
+        function shuffleQuotes() {
+            const cards = document.querySelectorAll('.card');
+            usedQuotes = [];
+            
+            cards.forEach((card, index) => {
+                card.style.animation = 'none';
+                setTimeout(() => {
+                    const quoteElement = card.querySelector('.quote');
+                    quoteElement.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        quoteElement.textContent = getRandomQuote();
+                        quoteElement.style.opacity = '1';
+                    }, 300);
+                    
+                    card.style.animation = 'cardFloat 3s ease-in-out infinite';
+                }, index * 100);
+            });
+        }
+
+        // Crear líneas de telaraña en el fondo
+        function createWebBackground() {
+            const webBg = document.getElementById('webBg');
+            const numberOfLines = 15;
+            
+            for (let i = 0; i < numberOfLines; i++) {
+                const line = document.createElement('div');
+                line.className = 'web-line';
+                line.style.width = `${Math.random() * 300 + 100}px`;
+                line.style.top = `${Math.random() * 100}%`;
+                line.style.left = `${Math.random() * 100}%`;
+                line.style.transform = `rotate(${Math.random() * 360}deg)`;
+                line.style.animationDelay = `${Math.random() * 3}s`;
+                webBg.appendChild(line);
+            }
+        }
+
+        // Inicializar
+        initGallery();
+        createWebBackground();
+
+        // Transición suave para las citas
+        const style = document.createElement('style');
+        style.textContent = `
+            .quote {
+                transition: opacity 0.3s ease;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
